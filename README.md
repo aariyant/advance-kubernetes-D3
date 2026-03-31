@@ -598,19 +598,33 @@ faas-cli template pull
 faas-cli template store list
 
 # Create new function
-faas-cli new hello-world --lang python3
+faas-cli new hello-world --lang python3-flask
 
-# Build function
-faas-cli build -f hello-world.yml
+# Build function (if container runtime is using docker )
+faas-cli build -f stack.yaml
+
+# Build function (if container runtime is using containerd )
+faas-cli build -f stack.yaml --shrinkwrap
+cd build/hello-world/
+curl -sSL https://github.com/containerd/nerdctl/releases/download/v2.2.2/nerdctl-full-2.2.2-linux-amd64.tar.gz | sudo tar -C /usr/local -xzf -
+
+buildkitd --debug --root /var/lib/buildkit &
+nerdctl build -t {DOCKER_REPO}/hello-world:latest .
+
+# Makesure you already login to your container registry
+## For Docker
+docker login 
+## For Containerd
+nerdctl login
 
 # Push to registry
-faas-cli push -f hello-world.yml
+faas-cli push -f stack.yaml
 
 # Deploy function
-faas-cli deploy -f hello-world.yml
+faas-cli deploy -f stack.yml
 
 # Or build, push, and deploy in one command
-faas-cli up -f hello-world.yml
+faas-cli up -f stack.yml
 ```
 
 - Using function yaml
