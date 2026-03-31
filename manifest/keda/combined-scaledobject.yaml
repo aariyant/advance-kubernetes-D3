@@ -1,0 +1,24 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: nginx-cron-scaledobject
+  namespace: default
+spec:
+  scaleTargetRef:
+    kind: Deployment
+    name: nginx-deployment
+  pollingInterval: 30
+  triggers:
+    - type: cron
+      metadata:
+        desiredReplicas: "30"
+        start: "0 0 * * *"
+        end: "0 6 * * *"
+        timezone: Europe/London
+    - type: cpu
+      metadata:
+        value: "90"
+    - type: memory
+      metadata:
+        value: "80"
+

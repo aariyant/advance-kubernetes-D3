@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: openfaas-gateway
+  namespace: openfaas
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+spec:
+  rules:
+    - host: openfaas-gateway.internal.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: 
+                name: gateway
+                port: 
+                  name: http
+  tls:
+    - hosts:
+        - openfaas-gateway.internal.com
+      secretName: tls-secret-openfaas-gateway

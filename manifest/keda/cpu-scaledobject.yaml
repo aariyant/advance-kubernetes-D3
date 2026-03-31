@@ -1,0 +1,15 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: cpu-scaledobject
+  namespace: default
+spec:
+  maxReplicaCount: 5
+  minReplicaCount: 1
+  scaleTargetRef:
+    name: nginx-deployment
+  triggers:
+  - type: cpu
+    metricType: Utilization
+    metadata:
+      value: "50"

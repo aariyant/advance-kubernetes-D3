@@ -1,0 +1,9 @@
+{{- include "fluentbit-chart.configmap" . }}
+---
+{{- if and .Values.daemonsets.enable (eq .Values.daemonsets.enable true) -}}
+{{- include "fluentbit-chart.daemonset" . }}
+{{ end }}
+
+{{- if and .Values.deployment.enable (eq .Values.deployment.enable true) -}}
+{{- include "fluentbit-chart.deployment" . }}
+{{ end }}
